@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page contact futuriste frontend.">
+  <title>SkillSwap | Contact</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas class="site-canvas" data-particles></canvas>
+  <div class="grid-overlay"></div>
+  <div class="mouse-glow"></div>
+  <div class="progress-line"></div>
+
+  <header class="topbar">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span>
+          SkillSwap
+          <small>Digital Campus</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a data-nav href="index.html">Accueil</a>
+        <a data-nav href="etudiant.html">Espace etudiant</a>
+        <a data-nav href="connexion.html">Connexion</a>
+        <a data-nav href="inscription.html">Inscription</a>
+        <a data-nav href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="contact.html">Nous joindre</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="badge reveal"><span class="badge-dot"></span> Support et communication</span>
+        <h1 class="reveal">Contact <span class="gradient-text">holographique</span> et assistance intuitive</h1>
+        <p class="lead reveal">Une page contact complete avec cartes d'informations, formulaire moderne, zone visuelle type carte et FAQ interactive.</p>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container contact-grid">
+        <div class="contact-stack">
+          <article class="contact-card reveal tilt-card">
+            <span class="badge">Email</span>
+            <h3>Direction digitale</h3>
+            <strong>contact@skillswap.edu</strong>
+            <span>Reponse pour admissions, partenariats et demandes d'information generale.</span>
+          </article>
+          <article class="contact-card reveal tilt-card">
+            <span class="badge">Telephone</span>
+            <h3>Centre d'assistance</h3>
+            <strong>+216 70 000 000</strong>
+            <span>Disponible du lundi au vendredi pour l'aide etudiante et administrative.</span>
+          </article>
+          <article class="contact-card reveal tilt-card">
+            <span class="badge">Adresse</span>
+            <h3>Campus principal</h3>
+            <strong>Pole Innovation, Zone Digitale</strong>
+            <span>Tunis, Tunisie &middot; Bloc Nova 07 &middot; Niveau 2</span>
+          </article>
+        </div>
+
+        <div class="map-shell reveal">
+          <div class="map-pin"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <section class="auth-panel reveal">
+          <span class="badge">Formulaire</span>
+          <h2>Envoyer un message</h2>
+          <p>Ce formulaire fonctionne en mode demonstration. Il affiche une notification sans backend ni base de donnees.</p>
+
+          <form class="form-grid" data-demo-form="contact">
+            <div class="form-grid two-cols">
+              <div class="input-wrap">
+                <label for="contactName">Nom complet</label>
+                <input id="contactName" type="text" placeholder="Votre nom" required>
+              </div>
+              <div class="input-wrap">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" type="email" placeholder="vous@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-grid two-cols">
+              <div class="input-wrap">
+                <label for="contactSubject">Sujet</label>
+                <input id="contactSubject" type="text" placeholder="Admission, support, projet..." required>
+              </div>
+              <div class="input-wrap">
+                <label for="contactService">Service</label>
+                <select id="contactService" required>
+                  <option value="">Choisir</option>
+                  <option>Admissions</option>
+                  <option>Support etudiant</option>
+                  <option>Communication</option>
+                  <option>Partenariats</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-wrap">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" placeholder="Explique ta demande ici..." required></textarea>
+            </div>
+
+            <label class="checkbox-line"><input type="checkbox" required> J'accepte l'utilisation de mes informations pour etre recontacte.</label>
+            <button class="btn btn-primary" type="submit">Envoyer le message</button>
+          </form>
+        </section>
+
+        <div class="contact-stack">
+          <article class="notice-card reveal tilt-card">
+            <span class="badge">Horaires</span>
+            <h3>Disponibilite du support</h3>
+            <p>Lundi - Vendredi : 08:30 - 18:00<br>Samedi : 09:00 - 13:00<br>Dimanche : ferme</p>
+          </article>
+          <article class="notice-card reveal tilt-card">
+            <span class="badge">Reseaux</span>
+            <h3>Presence digitale</h3>
+            <p>Instagram, LinkedIn, Discord campus et newsletter pour suivre les annonces et evenements.</p>
+          </article>
+          <article class="notice-card reveal tilt-card">
+            <span class="badge">Recommandation</span>
+            <h3>Besoin d'un suivi rapide ?</h3>
+            <p>Pour les demandes urgentes liees aux inscriptions, passe directement par la page de connexion ou le formulaire principal.</p>
+            <a class="btn btn-secondary" href="inscription.html">Aller a l'inscription</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="badge">FAQ</span>
+            <h2 class="section-title">Questions frequentes</h2>
+            <p class="section-subtitle">Quelques reponses interactives pour enrichir la page contact et la rendre plus complete.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-card reveal">
+            <button type="button" data-faq-button>
+              <strong>Puis-je utiliser ce site sans backend ?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Oui. Tout le projet est en HTML, CSS et JavaScript. C'est ideal pour une maquette, une presentation ou un deployement statique.</p>
+            </div>
+          </article>
+
+          <article class="faq-card reveal">
+            <button type="button" data-faq-button>
+              <strong>Est-ce que la connexion est reelle ?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Non. Les pages connexion et inscription simulent uniquement le comportement visuel. Il faudra brancher un vrai backend ensuite.</p>
+            </div>
+          </article>
+
+          <article class="faq-card reveal">
+            <button type="button" data-faq-button>
+              <strong>Puis-je changer les couleurs ?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Oui. Toutes les couleurs principales se modifient facilement dans les variables CSS au debut du fichier style.css.</p>
+            </div>
+          </article>
+
+          <article class="faq-card reveal">
+            <button type="button" data-faq-button>
+              <strong>Peut-on heberger ce projet gratuitement ?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Oui. Tu peux le publier sur GitHub Pages, Netlify ou Vercel comme site statique.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>&copy; <span data-year></span> SkillSwap. Contact frontend demo.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="etudiant.html">Espace etudiant</a>
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html">Inscription</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+

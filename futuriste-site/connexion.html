@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page de connexion futuriste frontend.">
+  <title>SkillSwap | Connexion</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas class="site-canvas" data-particles></canvas>
+  <div class="grid-overlay"></div>
+  <div class="mouse-glow"></div>
+  <div class="progress-line"></div>
+
+  <header class="topbar">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span>
+          SkillSwap
+          <small>Digital Campus</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a data-nav href="index.html">Accueil</a>
+        <a data-nav href="etudiant.html">Espace etudiant</a>
+        <a data-nav href="connexion.html">Connexion</a>
+        <a data-nav href="inscription.html">Inscription</a>
+        <a data-nav href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="inscription.html">Nouveau compte</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-layout auth-layout-login">
+    <div class="container auth-shell auth-shell-login">
+      <section class="auth-panel auth-panel-login">
+        <form class="form-grid" data-demo-form="login">
+          <div class="input-wrap">
+            <label for="loginEmail">Adresse email</label>
+            <input id="loginEmail" type="email" placeholder="etudiant@skillswap.com" required>
+          </div>
+
+          <div class="input-wrap password-shell">
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+            <button class="toggle-pass" type="button" data-password-toggle="loginPassword">Afficher</button>
+          </div>
+
+          <div class="helper-row">
+            <label class="checkbox-line"><input type="checkbox"> Rester connecte</label>
+            <a href="#">Mot de passe oublie ?</a>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Connexion securisee</button>
+        </form>
+
+        <div class="sep">ou continuer avec</div>
+
+        <div class="social-row">
+          <button class="social-btn" type="button">Google</button>
+          <button class="social-btn" type="button">GitHub</button>
+          <button class="social-btn" type="button">Microsoft</button>
+        </div>
+
+        <div class="progress-shell" style="margin-top: 1.6rem;">
+          <div class="progress-meta">
+            <span>Experience utilisateur</span>
+            <span>Design premium</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <p class="form-note" style="margin-top:1rem;">Pas encore inscrit ? <a href="inscription.html">Creer un compte</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>&copy; <span data-year></span> SkillSwap. Connexion frontend demo.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="etudiant.html">Espace etudiant</a>
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html">Inscription</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page d'inscription futuriste frontend.">
+  <title>SkillSwap | Inscription</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas class="site-canvas" data-particles></canvas>
+  <div class="grid-overlay"></div>
+  <div class="mouse-glow"></div>
+  <div class="progress-line"></div>
+
+  <header class="topbar">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span>
+          SkillSwap
+          <small>Digital Campus</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a data-nav href="index.html">Accueil</a>
+        <a data-nav href="etudiant.html">Espace etudiant</a>
+        <a data-nav href="connexion.html">Connexion</a>
+        <a data-nav href="inscription.html">Inscription</a>
+        <a data-nav href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="connexion.html">Deja inscrit ?</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-layout auth-layout-register">
+    <div class="container auth-shell auth-shell-register">
+     
+
+      <section class="auth-panel reveal">
+        <span class="badge">Nouveau compte</span>
+        <h2>Creer un compte etudiant</h2>
+        <p>Les champs ci-dessous mettent en scene une inscription complete en mode frontend uniquement.</p>
+
+        <div class="progress-shell">
+          <div class="progress-meta">
+            <span>Progression du formulaire</span>
+            <span data-register-progress-label>0% complete</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-register-progress></div>
+          </div>
+        </div>
+
+        <form class="form-grid" data-demo-form="register" style="margin-top: 1.4rem;">
+          <div class="form-grid two-cols">
+            <div class="input-wrap">
+              <label for="firstName">Prenom</label>
+              <input id="firstName" data-register-field type="text" placeholder="Amina" required>
+            </div>
+            <div class="input-wrap">
+              <label for="lastName">Nom</label>
+              <input id="lastName" data-register-field type="text" placeholder="Ben Salah" required>
+            </div>
+          </div>
+
+          <div class="form-grid two-cols">
+            <div class="input-wrap">
+              <label for="registerEmail">Email</label>
+              <input id="registerEmail" data-register-field type="email" placeholder="amina@skillswap.com" required>
+            </div>
+            <div class="input-wrap">
+              <label for="phone">Telephone</label>
+              <input id="phone" data-register-field type="tel" placeholder="+216 00 000 000" required>
+            </div>
+          </div>
+
+          <div class="form-grid two-cols">
+            <div class="input-wrap">
+              <label for="level">Niveau</label>
+              <select id="level" data-register-field required>
+                <option value="">Selectionner</option>
+                <option>Licence 1</option>
+                <option>Licence 2</option>
+                <option>Licence 3</option>
+                <option>Master 1</option>
+                <option>Master 2</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="input-wrap">
+              <label for="track">Filiere</label>
+              <select id="track" data-register-field required>
+                <option value="">Selectionner</option>
+                <option>Developpement Web</option>
+                <option>Design Digital</option>
+                <option>Multimedia</option>
+                <option>Cybersecurite</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid two-cols">
+            <div class="input-wrap input-wrap-other" data-other-for="level" hidden>
+              <label for="levelOther">Autre niveau</label>
+              <input id="levelOther" type="text" placeholder="Precise ton niveau">
+            </div>
+            <div class="input-wrap input-wrap-other" data-other-for="track" hidden>
+              <label for="trackOther">Autre filiere</label>
+              <input id="trackOther" type="text" placeholder="Precise ta filiere">
+            </div>
+          </div>
+
+          <div class="input-wrap password-shell">
+            <label for="registerPassword">Mot de passe</label>
+            <input id="registerPassword" data-register-field type="password" placeholder="Minimum 8 caracteres" required>
+            <button class="toggle-pass" type="button" data-password-toggle="registerPassword">Afficher</button>
+          </div>
+
+          <div class="input-wrap">
+            <label for="registerBio">Presentation rapide</label>
+            <textarea id="registerBio" data-register-field placeholder="Parle de ton profil, tes objectifs ou tes competences..."></textarea>
+          </div>
+
+          <label class="checkbox-line"><input type="checkbox" required> J'accepte les conditions d'utilisation et la politique de confidentialite.</label>
+          <button class="btn btn-primary" type="submit">Finaliser l'inscription</button>
+        </form>
+
+        <p class="form-note" style="margin-top:1rem;">Tu as deja un compte ? <a href="connexion.html">Connecte-toi ici</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>&copy; <span data-year></span> SkillSwap. Inscription frontend demo.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="etudiant.html">Espace etudiant</a>
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html">Inscription</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+

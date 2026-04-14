@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espace etudiant futuriste frontend.">
+  <title>NovaSphere | Espace etudiant</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas class="site-canvas" data-particles></canvas>
+  <div class="grid-overlay"></div>
+  <div class="mouse-glow"></div>
+  <div class="progress-line"></div>
+
+
+  <header class="topbar">
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span>
+          NovaSphere
+          <small>Digital Campus</small>
+        </span>
+      </a>
+
+
+      <nav class="nav-links" data-nav-links>
+        <a data-nav href="index.html">Accueil</a>
+        <a data-nav href="etudiant.html">Espace etudiant</a>
+        <a data-nav href="connexion.html">Connexion</a>
+        <a data-nav href="inscription.html">Inscription</a>
+        <a data-nav href="contact.html">Contact</a>
+      </nav>
+
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="connexion.html">Se connecter</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="badge reveal"><span class="badge-dot"></span> Espace etudiant immersif</span>
+        <h1 class="reveal">Un dashboard <span class="gradient-text">violet neon</span> pour suivre la vie du campus</h1>
+        <p class="lead reveal">Cette page simule un portail etudiant moderne avec progression, planning, modules, annonces et ressources. Tout est purement visuel et frontend.</p>
+      </div>
+    </section>
+
+
+    <section class="section compact">
+      <div class="container">
+        <div class="metrics">
+          <article class="metric-card reveal tilt-card">
+            <strong data-count="86" data-suffix="%">0</strong>
+            <p>Progression globale du semestre.</p>
+          </article>
+          <article class="metric-card reveal tilt-card">
+            <strong data-count="7">0</strong>
+            <p>Cours actifs cette semaine.</p>
+          </article>
+          <article class="metric-card reveal tilt-card">
+            <strong data-count="14">0</strong>
+            <p>Devoirs et projets a remettre.</p>
+          </article>
+          <article class="metric-card reveal tilt-card">
+            <strong data-count="3">0</strong>
+            <p>Evenements campus a venir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="container">
+    <div class="messenger-shell">
+      <aside class="messenger-sidebar reveal">
+        <div class="messenger-sidebar-top">
+          <span class="badge">Messages</span>
+          <h3>Conversations</h3>
+        </div>
+        <div class="messenger-search">
+          <input type="text" placeholder="Rechercher une conversation">
+        </div>
+        <div class="messenger-contact active">
+          <div class="messenger-avatar">A</div>
+          <div class="messenger-contact-info">
+            <strong>Amina Ben Salah</strong>
+            <span>Disponible pour echanger en UI/UX</span>
+          </div>
+          <small>2 min</small>
+        </div>
+        <div class="messenger-contact">
+          <div class="messenger-avatar">Y</div>
+          <div class="messenger-contact-info">
+            <strong>Youssef Hedi</strong>
+            <span>Je peux t'aider en JavaScript</span>
+          </div>
+          <small>12 min</small>
+        </div>
+        <div class="messenger-contact">
+          <div class="messenger-avatar">S</div>
+          <div class="messenger-contact-info">
+            <strong>Sarra Trabelsi</strong>
+            <span>Disponible pour Photoshop</span>
+          </div>
+          <small>30 min</small>
+        </div>
+        <div class="messenger-contact">
+          <div class="messenger-avatar">M</div>
+          <div class="messenger-contact-info">
+            <strong>Mohamed Ali</strong>
+            <span>On continue le projet SkillSwap ?</span>
+          </div>
+          <small>1 h</small>
+        </div>
+      </aside>
+      <section class="messenger-chat reveal">
+        <div class="messenger-chat-header">
+          <div class="messenger-user">
+            <div class="messenger-avatar large">A</div>
+            <div>
+              <strong>Amina Ben Salah</strong>
+              <span>En ligne • UI/UX • Design Figma</span>
+            </div>
+          </div>
+          <div class="messenger-actions">
+            <button type="button">Appel</button>
+            <button type="button">Profil</button>
+          </div>
+        </div>
+        <div class="messenger-messages">
+          <div class="message received">
+            <p>Salut, j'ai vu que tu cherches quelqu'un en design UI. Je peux t'aider pour ton interface.</p>
+            <span>10:14</span>
+          </div>
+          <div class="message sent">
+            <p>Super, merci ! Moi je peux t'aider en HTML/CSS pour ton integration.</p>
+            <span>10:16</span>
+          </div>
+          <div class="message received">
+            <p>Parfait. On peut echanger nos competences cette semaine.</p>
+            <span>10:17</span>
+          </div>
+          <div class="message sent">
+            <p>Oui, on commence demain apres-midi. Je t'envoie aussi mes maquettes.</p>
+            <span>10:18</span>
+          </div>
+        </div>
+        <form class="messenger-input">
+          <input type="text" placeholder="Ecrire votre message...">
+          <button class="btn btn-primary" type="submit">Envoyer</button>
+        </form>
+      </section>
+    </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <section class="section compact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="badge">Modules en cours</span>
+            <h2 class="section-title">planning des sessions</h2>
+          </div>
+        </div>
+
+
+        <div class="table-shell reveal">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>etudiant</th>
+                <th>date/heure </th>
+                <th>lien</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>UI/UX Systeme</td>
+                <td>92%</td>
+                <td>Plateforme immersive</td>
+                <td><span class="pill success">Valide</span></td>
+              </tr>
+              <tr>
+                <td>HTML CSS Avance</td>
+                <td>88%</td>
+                <td>Site multi-pages</td>
+                <td><span class="pill info">En progression</span></td>
+              </tr>
+              <tr>
+                <td>JavaScript Interactions</td>
+                <td>74%</td>
+                <td>Animations et formulaires</td>
+                <td><span class="pill warning">Evaluation proche</span></td>
+              </tr>
+              <tr>
+                <td>Culture digitale</td>
+                <td>97%</td>
+                <td>Dossier creatif</td>
+                <td><span class="pill success">Excellent</span></td>
+              </tr>
+            </tbody>
+          </table>
+          
+        </div>
+      </div>
+      <div class="container" style="display: grid; justify-items: center; margin-top: 1.5rem;">
+        <button class="btn btn-primary">Voir plus</button>
+      </div>
+    </section>
+
+
+    
+
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>© <span data-year></span> NovaSphere. Espace etudiant frontend demo.</p>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="etudiant.html">Espace etudiant</a>
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html">Inscription</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="toast" data-toast></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
