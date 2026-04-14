@@ -57,78 +57,67 @@
           </div>
         </div>
 
-        <form class="form-grid" data-demo-form="register" style="margin-top: 1.4rem;">
+        <form class="form-grid" method="POST" action="inscription.php" style="margin-top: 1.4rem;">
           <div class="form-grid two-cols">
             <div class="input-wrap">
               <label for="firstName">Prenom</label>
-              <input id="firstName" data-register-field type="text" placeholder="Amina" required>
+              <input id="firstName" name="prenom" type="text" placeholder="Amina" required>
             </div>
             <div class="input-wrap">
               <label for="lastName">Nom</label>
-              <input id="lastName" data-register-field type="text" placeholder="Ben Salah" required>
+              <input id="lastName" name="nom" type="text" placeholder="Ben Salah" required>
             </div>
           </div>
 
           <div class="form-grid two-cols">
             <div class="input-wrap">
               <label for="registerEmail">Email</label>
-              <input id="registerEmail" data-register-field type="email" placeholder="amina@skillswap.com" required>
+              <input id="registerEmail" name="email" type="email" placeholder="amina@skillswap.com" required>
             </div>
             <div class="input-wrap">
               <label for="phone">Telephone</label>
-              <input id="phone" data-register-field type="tel" placeholder="+216 00 000 000" required>
+              <input id="phone" name="telephone" type="tel" placeholder="+216 00 000 000" required>
             </div>
           </div>
 
           <div class="form-grid two-cols">
             <div class="input-wrap">
               <label for="level">Niveau</label>
-              <select id="level" data-register-field required>
+              <select id="level" name="niveau" required>
                 <option value="">Selectionner</option>
-                <option>Licence 1</option>
-                <option>Licence 2</option>
-                <option>Licence 3</option>
-                <option>Master 1</option>
-                <option>Master 2</option>
-                <option>Autre</option>
+                <option value="Licence 1">Licence 1</option>
+                <option value="Licence 2">Licence 2</option>
+                <option value="Licence 3">Licence 3</option>
+                <option value="Master 1">Master 1</option>
+                <option value="Master 2">Master 2</option>
+                <option value="Autre">Autre</option>
               </select>
             </div>
             <div class="input-wrap">
               <label for="track">Filiere</label>
-              <select id="track" data-register-field required>
+              <select id="track" name="filiere" required>
                 <option value="">Selectionner</option>
-                <option>Developpement Web</option>
-                <option>Design Digital</option>
-                <option>Multimedia</option>
-                <option>Cybersecurite</option>
-                <option>Autre</option>
+                <option value="Developpement Web">Developpement Web</option>
+                <option value="Design Digital">Design Digital</option>
+                <option value="Multimedia">Multimedia</option>
+                <option value="Cybersecurite">Cybersecurite</option>
+                <option value="Autre">Autre</option>
               </select>
-            </div>
-          </div>
-
-          <div class="form-grid two-cols">
-            <div class="input-wrap input-wrap-other" data-other-for="level" hidden>
-              <label for="levelOther">Autre niveau</label>
-              <input id="levelOther" type="text" placeholder="Precise ton niveau">
-            </div>
-            <div class="input-wrap input-wrap-other" data-other-for="track" hidden>
-              <label for="trackOther">Autre filiere</label>
-              <input id="trackOther" type="text" placeholder="Precise ta filiere">
             </div>
           </div>
 
           <div class="input-wrap password-shell">
             <label for="registerPassword">Mot de passe</label>
-            <input id="registerPassword" data-register-field type="password" placeholder="Minimum 8 caracteres" required>
+            <input id="registerPassword" name="mot_de_passe" type="password" placeholder="Minimum 8 caracteres" required>
             <button class="toggle-pass" type="button" data-password-toggle="registerPassword">Afficher</button>
           </div>
 
           <div class="input-wrap">
             <label for="registerBio">Presentation rapide</label>
-            <textarea id="registerBio" data-register-field placeholder="Parle de ton profil, tes objectifs ou tes competences..."></textarea>
+            <textarea id="registerBio" name="bio" placeholder="Parle de ton profil, tes objectifs ou tes competences..."></textarea>
           </div>
 
-          <label class="checkbox-line"><input type="checkbox" required> J'accepte les conditions d'utilisation et la politique de confidentialite.</label>
+          <label class="checkbox-line"><input name="accepte" type="checkbox" value="1" required> J'accepte les conditions d'utilisation et la politique de confidentialite.</label>
           <button class="btn btn-primary" type="submit">Finaliser l'inscription</button>
         </form>
 
