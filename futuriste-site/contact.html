@@ -83,41 +83,41 @@
           <h2>Envoyer un message</h2>
           <p>Ce formulaire fonctionne en mode demonstration. Il affiche une notification sans backend ni base de donnees.</p>
 
-          <form class="form-grid" data-demo-form="contact">
+          <form class="form-grid" method="POST" action="contact.php">
             <div class="form-grid two-cols">
               <div class="input-wrap">
                 <label for="contactName">Nom complet</label>
-                <input id="contactName" type="text" placeholder="Votre nom" required>
+                <input id="contactName" name="nom" type="text" placeholder="Votre nom" required>
               </div>
               <div class="input-wrap">
                 <label for="contactEmail">Email</label>
-                <input id="contactEmail" type="email" placeholder="vous@email.com" required>
+                <input id="contactEmail" name="email" type="email" placeholder="vous@email.com" required>
               </div>
             </div>
 
             <div class="form-grid two-cols">
               <div class="input-wrap">
                 <label for="contactSubject">Sujet</label>
-                <input id="contactSubject" type="text" placeholder="Admission, support, projet..." required>
+                <input id="contactSubject" name="sujet" type="text" placeholder="Admission, support, projet..." required>
               </div>
               <div class="input-wrap">
                 <label for="contactService">Service</label>
-                <select id="contactService" required>
+                <select id="contactService" name="service" required>
                   <option value="">Choisir</option>
-                  <option>Admissions</option>
-                  <option>Support etudiant</option>
-                  <option>Communication</option>
-                  <option>Partenariats</option>
+                  <option value="Admissions">Admissions</option>
+                  <option value="Support etudiant">Support etudiant</option>
+                  <option value="Communication">Communication</option>
+                  <option value="Partenariats">Partenariats</option>
                 </select>
               </div>
             </div>
 
             <div class="input-wrap">
               <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" placeholder="Explique ta demande ici..." required></textarea>
+              <textarea id="contactMessage" name="message" placeholder="Explique ta demande ici..." required></textarea>
             </div>
 
-            <label class="checkbox-line"><input type="checkbox" required> J'accepte l'utilisation de mes informations pour etre recontacte.</label>
+            <label class="checkbox-line"><input type="checkbox" name="accepte" value="1" required> J'accepte l'utilisation de mes informations pour etre recontacte.</label>
             <button class="btn btn-primary" type="submit">Envoyer le message</button>
           </form>
         </section>
