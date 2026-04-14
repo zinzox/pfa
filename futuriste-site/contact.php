@@ -1,12 +1,8 @@
 <?php
-// Configuration
-$dossier_messages = __DIR__ . '/messages';
-date_default_timezone_set('Africa/Tunis');
+// Inclure la configuration de la base de données
+require_once 'config.php';
 
-// Créer le dossier messages s'il n'existe pas
-if (!is_dir($dossier_messages)) {
-    mkdir($dossier_messages, 0755, true);
-}
+date_default_timezone_set('Africa/Tunis');
 
 // Vérifier si c'est une requête POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -49,50 +45,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // S'il n'y a pas d'erreurs, traiter le message
     if (empty($erreurs)) {
         
-        // Créer le fichier message
-        $timestamp = date('Y-m-d_H-i-s');
-        $filename = $dossier_messages . '/' . $timestamp . '_' . sanitize_filename($nom) . '.txt';
+        // Préparer la requête SQL
+        $sql = "INSERT INTO messages (nom, email, sujet, service, message, accepte) 
+                VALUES (?, ?, ?, ?, ?, ?)";
         
-        // Préparer le contenu du fichier
-        $contenu = "===== MESSAGE DE CONTACT =====" . PHP_EOL;
-        $contenu .= "Date: " . date('Y-m-d H:i:s') . PHP_EOL;
-        $contenu .= "================================" . PHP_EOL . PHP_EOL;
-        $contenu .= "Nom: " . $nom . PHP_EOL;
-        $contenu .= "Email: " . $email . PHP_EOL;
-        $contenu .= "Sujet: " . $sujet . PHP_EOL;
-        $contenu .= "Service: " . $service . PHP_EOL;
-        $contenu .= "Acceptation conditions: " . ($accepte ? 'Oui' : 'Non') . PHP_EOL;
-        $contenu .= PHP_EOL;
-        $contenu .= "--- MESSAGE ---" . PHP_EOL;
-        $contenu .= $message . PHP_EOL;
-        $contenu .= PHP_EOL . "================================" . PHP_EOL;
+        $stmt = $conn->prepare($sql);
         
-        // Enregistrer le fichier
-        if (file_put_contents($filename, $contenu)) {
-            
-            // Envoyer aussi un email (optionnel)
-            $destinataire = "contact@skillswap.edu";
-            $sujet_email = "Nouveau message de contact: " . $sujet;
-            $headers = "From: " . $email . "\r\n";
-            $headers .= "Reply-To: " . $email . "\r\n";
-            $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-            
-            $corps_email = "Nouveau message de contact du formulaire:" . PHP_EOL . PHP_EOL;
-            $corps_email .= "Nom: " . $nom . PHP_EOL;
-            $corps_email .= "Email: " . $email . PHP_EOL;
-            $corps_email .= "Sujet: " . $sujet . PHP_EOL;
-            $corps_email .= "Service: " . $service . PHP_EOL;
-            $corps_email .= PHP_EOL;
-            $corps_email .= "Message:" . PHP_EOL;
-            $corps_email .= $message;
-            
-            // Ne pas envoyer l'email en mode démo (décommentez pour activer)
-            // mail($destinataire, $sujet_email, $corps_email, $headers);
-            
-            $succes = true;
-            $message_succes = "Message envoyé avec succès! Nous vous répondrons bientôt.";
+        if (!$stmt) {
+            $erreurs[] = "Erreur de préparation: " . $conn->error;
         } else {
-            $erreurs[] = "Erreur lors de l'enregistrement du message";
+            // Binder les paramètres
+            $stmt->bind_param("sssssi", $nom, $email, $sujet, $service, $message, $accepte);
+            
+            // Exécuter la requête
+            if ($stmt->execute()) {
+                $succes = true;
+                $message_succes = "Message envoyé avec succès! Nous vous répondrons bientôt.";
+                
+                // Optionnel: Envoyer un email
+                $destinataire = "contact@skillswap.edu";
+                $sujet_email = "Nouveau message de contact: " . $sujet;
+                $headers = "From: " . $email . "\r\n";
+                $headers .= "Reply-To: " . $email . "\r\n";
+                $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+                
+                $corps_email = "Nouveau message de contact du formulaire:" . PHP_EOL . PHP_EOL;
+                $corps_email .= "Nom: " . $nom . PHP_EOL;
+                $corps_email .= "Email: " . $email . PHP_EOL;
+                $corps_email .= "Sujet: " . $sujet . PHP_EOL;
+                $corps_email .= "Service: " . $service . PHP_EOL;
+                $corps_email .= PHP_EOL;
+                $corps_email .= "Message:" . PHP_EOL;
+                $corps_email .= $message;
+                
+                // Décommentez la ligne ci-dessous pour activer les emails
+                // mail($destinataire, $sujet_email, $corps_email, $headers);
+                
+            } else {
+                $erreurs[] = "Erreur lors de l'enregistrement: " . $stmt->error;
+            }
+            
+            $stmt->close();
         }
     }
     
@@ -120,11 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit();
 }
 
-// Fonction pour nettoyer les noms de fichiers
-function sanitize_filename($filename) {
-    $filename = preg_replace('/[^a-zA-Z0-9_-]/', '_', $filename);
-    return substr($filename, 0, 50);
-}
+// Fermer la connexion
+$conn->close();
 
 // Si accès direct sans POST
 ?>
